@@ -11,7 +11,7 @@ const PORTRAITS={'Bob Belcher':'img/bobs-bob.png','Bob':'img/bobs-bob.png','Lind
  'Charles':'img/arconia-charles.png','Oliver':'img/arconia-oliver.png','Mabel':'img/arconia-mabel.png','Bunny Folger':'img/arconia-bunny.png','Uma Heller':'img/arconia-uma.png','Howard Morris':'img/arconia-howard.png',
  'Tori':'img/hollywood-tori.png','André':'img/hollywood-andre.png','Cat':'img/hollywood-cat.png','Jade':'img/hollywood-jade.png','Beck':'img/hollywood-beck.png','Robbie & Rex':'img/hollywood-robbie-rex.png','Sikowitz':'img/hollywood-sikowitz.png'};
 const COVERS={bobs:'img/cover-bobs.png',bakery:'img/cover-bakery.jpg',bugle:'img/cover-bugle.jpg',camp:'img/cover-camp.png',arconia:'img/cover-arconia.jpg',hollywood:'img/cover-hollywood.jpg'};
-const story=(who,txt)=>{const p=PORTRAITS[who];return `<div class="story${p?' hasav':''}">${p?`<img class="sav" src="${p}" alt="" onerror="this.remove()">`:''}<div><b>${who}:</b> “${txt}”</div></div>`;};
+const story=(who,txt)=>{const p=PORTRAITS[who];return `<div class="story${p?' hasav':''}">${p?`<img class="sav" src="${p}" alt="" onerror="if(this.src.includes('/img/')){this.src=this.src.replace('/img/','/');return;}this.remove()">`:''}<div><b>${who}:</b> “${txt}”</div></div>`;};
 const INPUT={fill:'#ffcc99',color:'#3f3f76'};
 
 Object.assign(SHEET_BUILDERS,{
