@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel Hands-On Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app" id="app">
+  <div class="titlebar">
+    <div class="logo">X</div>
+    <div class="qa">
+      <button id="qaSave" data-tip="Save|Ctrl+S|This practice saves automatically in your browser.">💾</button>
+      <button id="qaUndo" data-tip="Undo|Ctrl+Z|Reverse your last change.">↶</button>
+      <button id="qaRedo" data-tip="Redo|Ctrl+Y|Bring back what you undid.">↷</button>
+    </div>
+    <div class="title" id="titleText">Kopi Corner Finance.xlsx — Excel practice mockup</div>
+    <div class="search">🔍 <input id="tellMe" placeholder="Search (e.g. freeze, pmt, filter)" autocomplete="off"><div class="tellres" id="tellRes"></div></div>
+    <span class="pill">Hands-on mode</span>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+  <div class="ribbon" id="ribbon"></div>
+
+  <div class="fbar" id="fbar">
+    <input id="nameBox" spellcheck="false" autocomplete="off" data-tip="Name Box||Shows the selected cell's address. Type an address (D7) or a defined name and press Enter to jump there.">
+    <span class="fbx" data-tip="Cancel||Cancel what you are typing (Esc)." id="fbCancel">✕</span>
+    <span class="fbx" data-tip="Enter||Confirm what you typed (Enter)." id="fbOk">✓</span>
+    <span class="fx" id="fxBtn" data-tip="Insert Function|Shift+F3|Browse every function by category, with plain-English help for each argument.">fx</span>
+    <input id="fbInput" spellcheck="false" autocomplete="off" data-tip="Formula Bar||Shows what is really inside the selected cell — e.g. the formula behind a total.">
+    <div class="callout" style="left:8px;top:38px"><span class="n">2</span><b>Name Box</b> — the address of the selected cell. Type an address + Enter to jump.</div>
+    <div class="callout" style="left:300px;top:38px"><span class="n">3</span><b>Formula Bar</b> — what is <i>really</i> inside the cell (e.g. the formula behind a total).</div>
+  </div>
+
+  <div class="work">
+    <div class="left">
+      <div class="gridwrap" id="gridwrap">
+        <div class="gridinner" id="gridinner">
+          <table class="grid" id="grid"></table>
+          <div id="ov"></div>
+          <svg id="arrows"></svg>
+          <div id="charts"></div>
+          <input id="editor" spellcheck="false" autocomplete="off">
+          <div class="callout" style="left:600px;top:32px"><span class="n">4</span><b>Columns</b> run up–down and are named with <b>letters</b> (A, B, C…).</div>
+          <div class="callout" style="left:48px;top:330px"><span class="n">5</span><b>Rows</b> run left–right and are <b>numbered</b> (1, 2, 3…).</div>
+          <div class="callout" style="left:470px;top:360px"><span class="n">6</span>Each box is a <b>cell</b>. Its address = column + row, e.g. <b>D14</b>.</div>
+        </div>
+      </div>
+      <div class="sheettabs" id="sheettabs"></div>
+      <div class="statusbar">
+        <span id="mode">Ready</span>
+        <span id="sbExtra"></span>
+        <span id="stats"></span>
+        <span class="views"><button id="sbNormal" data-tip="Normal view||The regular grid.">▦</button><button id="sbPrint" data-tip="Page Layout / Print Preview||See how the sheet prints.">🗎</button></span>
+        <span class="zoomctl"><button id="zOut">−</button><input type="range" id="zSlider" min="50" max="200" step="10" value="100"><button id="zIn">+</button><span id="zPct">100%</span></span>
+        <div class="callout" style="right:220px;bottom:30px"><span class="n">8</span><b>Status bar</b> — select several numbers and see their Sum, Average and Count here instantly.</div>
+      </div>
+    </div>
+
+    <div class="vsplit" id="vsplit" title="Drag to resize the lesson panel (double-click to reset)"><span></span></div>
+    <aside class="coach" id="coach">
+      <div class="coachtabs">
+        <button class="on" data-ct="lesson">🎓 Lessons</button>
+        <button data-ct="map">🗺️ Path</button>
+        <button data-ct="badges" id="badgeTab">🏆 Badges</button>
+        <button data-ct="cheat">📄 Help</button>
+        <button class="hidebtn" id="hideCoach" data-tip="Hide panel||Make more room for the grid. Reopen from Help → Show Training.">⟩</button>
+      </div>
+      <div class="coachbody" id="coachbody"></div>
+      <div class="coachfoot">
+        <button class="btn labelbtn" id="labelBtn">🏷️ Show labels</button>
+        <button class="btn" id="resetMod" data-tip="Reset this lesson's sheet||Puts the sheet for this module back to how it started. Your ticks stay.">↺ Reset sheet</button>
+        <button class="btn" id="resetBtn">⟲ Start over</button>
+      </div>
+    </aside>
+    <button class="coachopen" id="coachOpen" data-tip="Show lessons||Open the lesson panel again.">🎓</button>
+  </div>
+</div>
+
+<div id="backstage" class="backstage"></div>
+<div id="modalLayer"></div>
+<div id="menuLayer"></div>
+<div class="tip" id="tip"></div>
+<div class="toast" id="toast"></div>
+<div id="achLayer"></div>
+
+<script src="engine.js"></script>
+<script src="lessons.js"></script>
+<script src="cases.js"></script>
+<script src="core.js"></script>
+<script src="features.js"></script>
+<script src="ribbon.js"></script>
+<script src="boot.js"></script>
+</body>
+</html>
