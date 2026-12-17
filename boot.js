@@ -94,9 +94,9 @@ function showIntro(m,manual){
   const w=document.createElement('div');w.className='introwrap';
   w.innerHTML=`<div class="introcard" style="--wc:${mm.color}">
     <button class="introx" title="Close">✕</button>
-    <div class="introtop"><div class="introemoji${mm.cover?' hasimg':''}">${mm.cover?`<img src="${mm.cover}" alt="">`:mm.emoji}</div><div class="introkick">CASE STUDY · MODULE ${m+1}</div><h2>${esc(mm.title)}</h2><p class="introstory">${esc(it.story)}</p></div>
+    <div class="introtop"><div class="introemoji${mm.cover?' hasimg':''}">${mm.cover?`<img src="${mm.cover}" alt="" onerror="this.parentNode.classList.remove('hasimg');this.replaceWith('${mm.emoji}')">`:mm.emoji}</div><div class="introkick">CASE STUDY · MODULE ${m+1}</div><h2>${esc(mm.title)}</h2><p class="introstory">${esc(it.story)}</p></div>
     <div class="introbody">
-      <h4>Meet the cast</h4><div class="cast">${it.cast.map((c,i)=>`<div class="castm">${PORTRAITS[c[0]]?`<span class="av img"><img src="${PORTRAITS[c[0]]}" alt="${esc(c[0])}"></span>`:`<span class="av" style="background:hsl(${(i*57+parseInt(mm.color.slice(1),16)%360)%360},55%,45%)">${esc(initials(c[0]))}</span>`}<span><b>${esc(c[0])}</b><small>${esc(c[1])}</small></span></div>`).join('')}</div>
+      <h4>Meet the cast</h4><div class="cast">${it.cast.map((c,i)=>`<div class="castm">${PORTRAITS[c[0]]?`<span class="av img"><img src="${PORTRAITS[c[0]]}" alt="" onerror="const p=this.parentNode;p.classList.remove('img');p.style.background='hsl(${(i*57+parseInt(mm.color.slice(1),16)%360)%360},55%,45%)';p.textContent='${esc(initials(c[0]))}'"></span>`:`<span class="av" style="background:hsl(${(i*57+parseInt(mm.color.slice(1),16)%360)%360},55%,45%)">${esc(initials(c[0]))}</span>`}<span><b>${esc(c[0])}</b><small>${esc(c[1])}</small></span></div>`).join('')}</div>
       <h4>What you will learn</h4><ul class="learn">${it.learn.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
       <div class="introinfo"><span>📄 Sheet: <b>${esc(mm.sheet)}</b></span><span>🎯 ${n} lessons</span><span>⏱️ about ${Math.round(n*3)} min</span>${done?`<span>✅ ${done}/${n} done</span>`:''}</div>
     </div>

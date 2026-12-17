@@ -474,3 +474,14 @@ body.ribhidden.ribpeek .ribbon{display:flex;position:absolute;left:0;right:0;top
 .badge .when{color:#217346;font-weight:700}
 .achpop .medal{background:none;border:0;outline:0;filter:none;width:58px;height:58px}
 .achpop .medal .bsvg{width:58px;height:58px}
+
+/* ===== v10: fit the window height properly ===== */
+html,body{height:100%}
+.app{height:100vh;height:100dvh;min-height:0}
+.work,.left,.gridwrap,.coach,.coachbody{min-height:0}
+.left{overflow:hidden}
+@media (max-height:620px){
+  .titlebar{height:32px}.tabs button{padding:4px 10px}
+  .ribbon{height:96px}.rb.big{height:54px}.grp .name{padding:1px 0 2px}
+  .fbar{padding:3px 8px}.coachtabs button{padding:7px 2px}
+}
